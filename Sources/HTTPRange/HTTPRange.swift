@@ -28,9 +28,9 @@
 /// print(cr.serialized())   // → "bytes 0-499/1000"
 /// ```
 ///
-/// **v0.1 scope:** the `bytes` range-unit only. RFC 7233 § 2.1 allows
+/// **Scope:** the `bytes` range-unit only. RFC 7233 § 2.1 allows
 /// other units (registered via the IANA HTTP Range Unit Registry) but
-/// they're rare in practice; v0.1 throws ``HTTPRangeError/unsupportedUnit(_:)``
+/// they're rare in practice; this package throws ``HTTPRangeError/unsupportedUnit(_:)``
 /// on anything else.
 public enum HTTPRange: Sendable {
     /// Parse a `Range:` request header value (e.g. `"bytes=0-499, 500-999"`).

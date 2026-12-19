@@ -2,8 +2,8 @@
 // Copyright (c) 2026 The bare-swift Project Authors.
 
 extension HTTPRange {
-    /// Parsed `Range:` request header. Carries the range-unit (`"bytes"`
-    /// in v0.1) and one or more ``Spec`` values per RFC 7233 § 2.1.
+    /// Parsed `Range:` request header. Carries the range-unit (`"bytes"`)
+    /// and one or more ``Spec`` values per RFC 7233 § 2.1.
     public struct RangeRequest: Sendable, Equatable {
         public enum Spec: Sendable, Equatable {
             /// `bytes=start-end` with both endpoints inclusive.
