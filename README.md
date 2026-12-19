@@ -11,7 +11,7 @@ Part of the [bare-swift](https://github.com/bare-swift) ecosystem.
 Add to your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/bare-swift/swift-range.git", from: "0.1.0")
+.package(url: "https://github.com/bare-swift/swift-range.git", from: "1.0.0")
 ```
 
 Then depend on the `HTTPRange` product:
@@ -48,7 +48,7 @@ print(cr.serialized())   // → "bytes 0-499/1000"
 
 ## Scope
 
-`swift-range` v0.1 implements RFC 7233 byte-range handling:
+`swift-range` implements RFC 7233 byte-range handling:
 
 - **`Range:` request parser** — bounded (`0-499`), open-ended (`9500-`), suffix (`-500`); multi-range with comma separators; whitespace tolerance per RFC 7230.
 - **`Content-Range:` parser + serializer** — bounded responses (`bytes 0-499/1000`), unknown total length (`bytes 0-499/*`), unsatisfied (`bytes */1000`).
@@ -62,11 +62,11 @@ Public API:
 - `HTTPRange.ContentRange` value type (unit + kind + completeLength) with `serialized()`.
 - `HTTPRangeError` typed-throws enum (`malformedHeader`, `unsupportedUnit`, `invalidRangeSpec`).
 
-## Out of scope for v0.1
+## Out of scope
 
-- **Range units other than `bytes`.** RFC 7233 § 2.1 allows other registered units; v0.1 throws `.unsupportedUnit(_:)`. Defer until a real consumer asks.
+- **Range units other than `bytes`.** RFC 7233 § 2.1 allows other registered units; these throw `.unsupportedUnit(_:)`. Defer until a real consumer asks.
 - **Conditional ranges (`If-Range` header)**. Lives at the intersection with swift-conditional (Phase 8 Tranche 8C); defer to whichever package the integration logically belongs to.
-- **Multipart/byteranges response body construction.** v0.1 returns `[Range<Int>]` slices; consumers compose with swift-multipart manually if multi-range responses are needed.
+- **Multipart/byteranges response body construction.** `satisfiable(against:)` returns `[Range<Int>]` slices; consumers compose with swift-multipart manually if multi-range responses are needed.
 - `Codable` bridging — same Foundation-free / non-Codable differentiator as the rest of the ecosystem.
 
 ## Documentation
